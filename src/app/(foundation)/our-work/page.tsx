@@ -30,7 +30,7 @@ import { IntakeNotice } from "@/components/site/intake-notice";
 export const metadata: Metadata = {
   title: "Our work",
   description:
-    "The Monthly Empowerment Fund, how to request assistance, and what the foundation has done with what it raised.",
+    "The Monthly Empowerment Fund, how to request assistance, and what the foundation has done with what it was given.",
 };
 
 const CATEGORIES = [
@@ -175,7 +175,7 @@ export default function OurWorkPage() {
                   {year.year}
                 </p>
                 <p className="mt-2 font-display text-xl text-primary-ink">
-                  {formatKobo(year.raisedKobo)}
+                  {formatKobo(year.totalKobo)}
                 </p>
               </div>
             </li>

@@ -84,7 +84,7 @@ export default async function FoundationHomePage() {
                    while showing the seven-year total — the label had been left
                    behind when the earlier years were added, so the homepage's
                    most prominent number sat under the wrong span of years. */
-                label: `Raised and accounted for, ${YEAR_RANGE.replace(" and ", "–")}`,
+                label: `Accounted for, ${YEAR_RANGE.replace(" and ", "–")}`,
               },
               {
                 /* Not a beneficiary count: the foundation reports by category
@@ -151,7 +151,7 @@ export default async function FoundationHomePage() {
               tone="dark"
               kicker="Accountability"
               title="Every naira, on the record"
-              standfirst={`${YEARS_COVERED} years of giving, published by year and by category. What comes in is what we report, and what we report is what we file.`}
+              standfirst={`${YEARS_COVERED} years of giving, published by year and by category. What we report is what we file.`}
             />
             <p className="mt-6 max-w-xl leading-relaxed text-chalk/80">
               Our constitution binds every naira to the objects the foundation was
@@ -178,7 +178,7 @@ export default async function FoundationHomePage() {
                 <span className="font-display text-xl text-white">{year.year}</span>
                 <span className="text-right">
                   <span className="block font-display text-2xl text-apricot">
-                    {formatKobo(year.raisedKobo)}
+                    {formatKobo(year.totalKobo)}
                   </span>
                   <span className="text-xs text-chalk/60">
                     {year.hasReportPage ? "reported by category" : "on record"}

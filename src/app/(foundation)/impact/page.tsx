@@ -16,9 +16,9 @@ export const metadata: Metadata = {
 };
 
 /**
- * Index of annual reports (CLAUDE.md: /impact/[year]). 2023 has a full page;
- * 2024 and 2025 carry verified, published totals while their written reports
- * are prepared.
+ * Index of annual reports (CLAUDE.md: /impact/[year]). 2023 and
+ * 2026 have full pages; 2024 and 2025 carry verified, published totals while their
+ * written reports are prepared.
  */
 export default async function ImpactIndexPage() {
   const { href } = await getSiteContext("foundation");
@@ -29,7 +29,7 @@ export default async function ImpactIndexPage() {
         image="ourWork"
         eyebrow="Transparency"
         title="Impact reports"
-        standfirst="What was raised each year, and what it did — reported by category, reconciled to the naira."
+        standfirst="What each year came to, and what it did — reported by category, reconciled to the naira."
       />
 
       {/* The headline figure gets the deep ground. This is a transparency
@@ -39,7 +39,7 @@ export default async function ImpactIndexPage() {
         <SectionHeading
           tone="dark"
           kicker={`${YEARS_COVERED} years, verified`}
-          title="Raised, and accounted for"
+          title="Accounted for, to the naira"
           standfirst={`Between ${YEAR_RANGE}. The year figures add up to this total exactly — the arithmetic is checked by a test, not by hand.`}
         />
         <p className="reveal mt-12 text-center font-display text-4xl leading-none text-apricot sm:text-6xl">
@@ -64,7 +64,7 @@ export default async function ImpactIndexPage() {
                     {year.year}
                   </CardTitle>
                   <p className="mt-2 font-display text-2xl text-primary-ink">
-                    {formatKobo(year.raisedKobo)}
+                    {formatKobo(year.totalKobo)}
                   </p>
                   <CardDescription className="mt-2">
                     {year.hasReportPage
