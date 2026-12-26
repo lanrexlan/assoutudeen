@@ -80,6 +80,24 @@ Roughly 12.5% on running costs, disclosed voluntarily. Most organisations bury t
 plainly on the report page with a one-line explanation; donors who notice will trust you
 more, not less.
 
+### 2026 — ₦14,390,330
+
+Compiled from the twelve monthly expenditure reports. May (₦1,000 short) and September
+(₦143,000 for tents, chairs and tables left out) were added up wrongly when first circulated;
+the listed items were confirmed as correct.
+
+| Category | Amount | Detail |
+|---|---|---|
+| Public health solicitation | ₦8,063,860 | October ₦7,813,860 · December ₦250,000 |
+| Medical assistance & relief | ₦2,388,270 | Every month |
+| Orphan support & education | ₦1,948,000 | Feeding ₦1,390,000 · school, madrasah and exam fees ₦558,000 |
+| Operations & logistics | ₦554,400 | Transport, data, fuel, miscellaneous |
+| Outreach & empowerment programmes | ₦524,050 | April ₦42,250 · September ₦481,800 |
+| Empowerment & equipment | ₦427,000 | Including tiling and sewing machines |
+| Gadgets & infrastructure | ₦279,000 | Speaker repair and new speakers |
+| Lectures & training | ₦105,000 | Guest lecturers |
+| Support for reverts | ₦100,750 | Hijab funds |
+
 ---
 
 ## Site structure for "Our Work"

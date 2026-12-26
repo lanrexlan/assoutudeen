@@ -135,6 +135,7 @@ export const STATIC_ROUTES: Record<SiteKey, string[]> = {
     "/impact/2023",
     "/impact/2024",
     "/impact/2025",
+    "/impact/2026",
     "/prophetic-medicine",
     "/remedies",
     "/shop",

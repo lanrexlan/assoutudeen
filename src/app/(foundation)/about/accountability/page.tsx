@@ -8,7 +8,7 @@ import { BankDetails } from "@/components/site/bank-details";
 import { CONTACT } from "@/lib/sites";
 import { formatKobo } from "@/payload/fields/money";
 import {
-  OVERHEADS_2025,
+  OVERHEADS,
   VERIFIED_TOTAL_KOBO,
   YEAR_RANGE,
   YEAR_TOTALS,
@@ -132,7 +132,7 @@ export default function AccountabilityPage() {
           tone="dark"
           kicker={`${YEARS_COVERED} years, verified`}
           title={formatKobo(VERIFIED_TOTAL_KOBO)}
-          standfirst={`Raised and accounted for between ${YEAR_RANGE}. The year figures below add up to this total exactly — they are meant to, and a test checks it on every build.`}
+          standfirst={`Accounted for between ${YEAR_RANGE}. The year figures below add up to this total exactly — they are meant to, and a test checks it on every build.`}
         />
 
         <ul className="reveal mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-3 lg:grid-cols-4">
@@ -143,7 +143,7 @@ export default function AccountabilityPage() {
             >
               <p className="font-display text-lg text-white">{year.year}</p>
               <p className="mt-2 font-display text-2xl text-apricot">
-                {formatKobo(year.raisedKobo)}
+                {formatKobo(year.totalKobo)}
               </p>
               <p className="mt-2 text-sm text-chalk/65">
                 {year.hasReportPage ? "reported by category" : "on record"}
@@ -190,19 +190,22 @@ export default function AccountabilityPage() {
             published as the verified totals they are.
           </p>
           <ul>
-            {YEAR_TOTALS.map((year) => (
-              <li key={year.year}>
-                <strong>{year.year}</strong> — {formatKobo(year.raisedKobo)}
-                {year.year === 2025 ? (
-                  <>
-                    , of which {formatKobo(OVERHEADS_2025.operationalKobo)} was
-                    operational and {formatKobo(OVERHEADS_2025.gadgetsKobo)} went on
-                    equipment
-                  </>
-                ) : null}
-                .
-              </li>
-            ))}
+            {YEAR_TOTALS.map((year) => {
+              const overheads = OVERHEADS[year.year];
+              return (
+                <li key={year.year}>
+                  <strong>{year.year}</strong> — {formatKobo(year.totalKobo)}
+                  {overheads ? (
+                    <>
+                      , of which {formatKobo(overheads.operationalKobo)} was
+                      operational and {formatKobo(overheads.gadgetsKobo)} went on
+                      equipment
+                    </>
+                  ) : null}
+                  .
+                </li>
+              );
+            })}
           </ul>
           <p>
             Independent auditors are appointed by the general meeting each year, and
@@ -227,10 +230,10 @@ export default function AccountabilityPage() {
             who knows them.
           </p>
           <p>
-            <strong>We publish our overheads rather than burying them.</strong> In
-            2025 the foundation spent {formatKobo(OVERHEADS_2025.operationalKobo)} on
-            operations and {formatKobo(OVERHEADS_2025.gadgetsKobo)} on equipment. We
-            would rather you saw those figures than wondered about them.
+            <strong>We publish our overheads rather than burying them.</strong>{" "}
+            Running costs and equipment are listed separately for each year we have
+            broken them out. We would rather you saw those figures than wondered
+            about them.
           </p>
 
         </Prose>

@@ -121,16 +121,16 @@ export default async function EmpowermentPage() {
       </Section>
 
       {/* --- The figures, as the centrepiece they are ----------------------
-          This is the most persuasive thing the foundation has: seven years
+          This is the most persuasive thing the foundation has: eight years
           that reconcile to the naira, which almost nobody in this sector
-          publishes. It was rendered as seven small grey cards. It now gets
+          publishes. It was rendered as small grey cards. It now gets
           the deep ground and the largest type on the page. */}
       <Section tone="ink" band="top" bloom size="lg" ornament>
         <SectionHeading
           tone="dark"
           kicker={`${YEARS_COVERED} years, verified`}
           title="Every naira, accounted for"
-          standfirst={`Raised between ${YEAR_RANGE}. Each year's category totals sum exactly to the published figure — and the total below is the sum of the years, never typed by hand.`}
+          standfirst={`Between ${YEAR_RANGE}. Each year's category totals sum exactly to the published figure — and the total below is the sum of the years, never typed by hand.`}
         />
 
         <p className="reveal mt-12 text-center">
@@ -138,7 +138,7 @@ export default async function EmpowermentPage() {
             {formatKobo(VERIFIED_TOTAL_KOBO)}
           </span>
           <span className="mt-4 block text-sm uppercase tracking-[0.2em] text-chalk/70">
-            raised, and reported by category
+            accounted for, and reported by category
           </span>
         </p>
 
@@ -156,7 +156,7 @@ export default async function EmpowermentPage() {
                 {year.year}
               </p>
               <p className="mt-2 font-display text-xl text-apricot">
-                {formatKobo(year.raisedKobo)}
+                {formatKobo(year.totalKobo)}
               </p>
             </li>
           ))}
