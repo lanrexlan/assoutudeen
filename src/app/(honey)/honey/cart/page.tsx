@@ -7,7 +7,6 @@ import { PageHeader, Prose, ProseHeading } from "@/components/ui/prose";
 import { Section } from "@/components/ui/section";
 import { PriceHighlights } from "@/components/site/price-list";
 import { honeyOrderHref } from "@/lib/honey-order";
-import { TRANSPORT_NOTE } from "@/lib/honey-prices";
 import { getSiteContext } from "@/lib/site-context";
 
 export const metadata: Metadata = {
@@ -46,12 +45,9 @@ export default async function CartPage() {
             your town and send it.
           </p>
           <PriceHighlights className="mt-6" />
-          <p className="mx-auto mt-4 max-w-lg text-center text-sm text-charcoal-muted">
-            {TRANSPORT_NOTE}
-          </p>
           <div className="mt-6 text-center">
             <Button asChild variant="secondary">
-              <Link href={href("/shop")}>See all twelve sizes</Link>
+              <Link href={href("/shop")}>See every size and price</Link>
             </Button>
           </div>
 
@@ -64,7 +60,7 @@ export default async function CartPage() {
                 Something else? Tell us three things
               </p>
               <ul className="mx-auto mt-5 max-w-sm space-y-2 text-start text-charcoal-muted">
-                <li>How many litres you want, in whichever sizes.</li>
+                <li>The sizes you want, in big or small kegs, and how many.</li>
                 <li>Your town.</li>
                 <li>Whether you are collecting in Ede or want it delivered.</li>
               </ul>

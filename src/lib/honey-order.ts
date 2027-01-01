@@ -1,4 +1,4 @@
-import { formatLitres, type HoneyPrice } from "@/lib/honey-prices";
+import { describePrice, type HoneyPrice } from "@/lib/honey-prices";
 import { CONTACT, siteConfig } from "@/lib/sites";
 import { formatNaira } from "@/payload/fields/money";
 
@@ -15,7 +15,7 @@ export function orderMessage(price?: HoneyPrice): string {
 
   return [
     "Hello. I would like to order honey.",
-    `Size: ${formatLitres(price.litres)} at ${formatNaira(price.kobo)} (transport not included)`,
+    `Size: ${describePrice(price)}, at ${formatNaira(price.kobo)} (transport not included)`,
     "How many: 1",
     "Town: ",
     "Delivery or collection: ",

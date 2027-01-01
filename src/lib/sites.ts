@@ -131,7 +131,7 @@ export const siteConfig: Record<SiteKey, SiteConfig> = {
      * use is a small thing that makes a shop feel like it is not for them.
      */
     whatsappMessage:
-      "Hello. I would like to order honey.\nLitres: \nTown: \nDelivery or collection: ",
+      "Hello. I would like to order honey.\nSize: \nBig or small keg (5 litres and up): \nTown: \nDelivery or collection: ",
     /** The floating button's own label, per site. */
     whatsappLabel: "Order honey on WhatsApp",
   },

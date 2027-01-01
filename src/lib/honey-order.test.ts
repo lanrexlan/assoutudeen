@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { honeyOrderHref, orderMessage } from "@/lib/honey-order";
-import { HONEY_PRICES, formatLitres } from "@/lib/honey-prices";
+import { HONEY_PRICES, describePrice, honeyPrice } from "@/lib/honey-prices";
 import { CONTACT } from "@/lib/sites";
 import { formatNaira } from "@/payload/fields/money";
 
@@ -18,16 +18,21 @@ describe("honey order links", () => {
       const href = honeyOrderHref(price);
       expect(href.startsWith(`https://wa.me/${CONTACT.phoneE164}?text=`)).toBe(true);
       expect(textOf(href)).toContain(
-        `Size: ${formatLitres(price.litres)} at ${formatNaira(price.kobo)} (transport not included)`,
+        `Size: ${describePrice(price)}, at ${formatNaira(price.kobo)} (transport not included)`,
       );
     }
   });
 
   it("reads as a message someone would send", () => {
-    const five = HONEY_PRICES.find((p) => p.litres === 5);
-    expect(orderMessage(five)).toBe(
-      "Hello. I would like to order honey.\nSize: 5 litres at ₦40,000 (transport not included)\nHow many: 1\nTown: \nDelivery or collection: ",
+    expect(orderMessage(honeyPrice(5000, "big"))).toBe(
+      "Hello. I would like to order honey.\nSize: 5 litres, big keg, at ₦40,000 (transport not included)\nHow many: 1\nTown: \nDelivery or collection: ",
     );
+    expect(orderMessage(honeyPrice(1000))).toContain("Size: 1 litre, at ₦11,000 (");
+  });
+
+  it("never sends the same message for a big keg and a small one", () => {
+    const messages = new Set(HONEY_PRICES.map(orderMessage));
+    expect(messages.size).toBe(HONEY_PRICES.length);
   });
 
   it("greets neutrally, because not every customer is Muslim", () => {
