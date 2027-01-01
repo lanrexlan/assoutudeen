@@ -160,7 +160,7 @@ export default function OurWorkPage() {
         <SectionHeading
           kicker="What it has done"
           title={`${formatKobo(VERIFIED_TOTAL_KOBO)} over ${YEARS_COVERED} years`}
-          standfirst={`Every year on record, between ${YEAR_RANGE}, reported by year and by category. Names appear only where someone has given written permission for them to.`}
+          standfirst={`Every year on record, between ${YEAR_RANGE}, and broken down in full from 2023. Nobody is named without their written permission.`}
         />
 
         {/* The seal, so the figures read as the foundation's own mark rather
@@ -199,7 +199,10 @@ export default function OurWorkPage() {
 
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <Button asChild size="lg">
-            <Link href="/about/accountability">Read the accounts</Link>
+            <Link href="/impact">Read the yearly reports</Link>
+          </Button>
+          <Button asChild variant="secondary" size="lg">
+            <Link href="/about/accountability">See the accounts</Link>
           </Button>
           <Button asChild variant="secondary" size="lg">
             <Link href="/empowerment/join">Join the fund</Link>
@@ -218,12 +221,18 @@ export default function OurWorkPage() {
             </Medallion>
             <CardTitle className="text-xl">Join the fund</CardTitle>
             <CardDescription>
-              A monthly contribution, by card or standing transfer. Steady giving is
+              A monthly contribution, by standing transfer. Steady giving is
               what lets us answer a case in the same week it arrives.
             </CardDescription>
             <Button asChild className="mt-2 self-start">
               <Link href="/empowerment/join">Join the fund</Link>
             </Button>
+            <Link
+              href="/empowerment"
+              className="inline-flex min-h-11 items-center self-start text-sm font-semibold text-oxblood underline-offset-4 hover:underline"
+            >
+              More about the fund
+            </Link>
           </Card>
 
           <Card className="reveal">

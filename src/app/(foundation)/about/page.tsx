@@ -5,6 +5,7 @@ import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { PageHeader, Prose, ProseHeading } from "@/components/ui/prose";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { LanternRule, SealNumber } from "@/components/ui/flourish";
+import { FOUNDER } from "@/lib/founder";
 import { CONTACT } from "@/lib/sites";
 import { REGISTRATION } from "@/lib/organisation";
 import { VERSES } from "@/lib/verses";
@@ -143,7 +144,7 @@ export default function AboutPage() {
               </Link>
             </CardTitle>
             <CardDescription>
-              Imam Engr. Abd&apos;Waasi Tirmidhi A. (Abu Mubaashir) — who he is, what he
+              {FOUNDER.name} ({FOUNDER.kunya}) — who he is, what he
               has studied, and what he has written.
             </CardDescription>
           </Card>

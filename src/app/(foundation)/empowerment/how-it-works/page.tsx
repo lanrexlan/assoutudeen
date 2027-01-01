@@ -32,10 +32,9 @@ export default async function HowItWorksPage() {
         <Prose>
           <ProseHeading>For contributors</ProseHeading>
           <p>
-            You choose any monthly amount — no minimum — and pay however suits
-            you: card auto-debit, or a simple manual transfer each month. Both
-            paths are supported; older and senior members often prefer to
-            transfer manually and be thanked personally, and that is fine.
+            You choose any monthly amount, with no minimum, and send it by bank
+            transfer each month. We give you the account details when you join.
+            Card payment is not live yet.
           </p>
           <p>
             Disbursement is conducted openly. Contributors are kept informed of

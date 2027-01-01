@@ -2,7 +2,7 @@
  * The teaching timetable, as the Institute actually runs it.
  *
  * Classes run Friday to Sunday, between Maghrib and Isha — except the
- * empowerment gathering, which is proposed for Saturday mornings.
+ * empowerment gathering, which is held on a Saturday morning.
  *
  * The recurrence rules here are the source the schedule engine will compute
  * from (session 9), so each one is expressed as a rule rather than a date.
@@ -123,7 +123,7 @@ export const EMPOWERMENT_PROGRAMME = {
   title: "APMF Empowerment Programme",
   cadence: "Last Saturday of the quarter",
   rule: "FREQ=MONTHLY;INTERVAL=3;BYDAY=-1SA",
-  time: "Saturday morning (proposed)",
+  time: "Saturday morning",
   description:
     "The gathering where the Empowerment Fund's work is reported and support is distributed, alongside a special lecture.",
 } as const;

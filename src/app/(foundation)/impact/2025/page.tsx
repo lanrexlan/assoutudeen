@@ -1,22 +1,30 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/site/coming-soon";
+import { ImpactReport, yearTotalKobo } from "@/components/site/impact-report";
+import { CATEGORIES_2025, OVERHEADS } from "@/lib/impact";
+import { formatNaira } from "@/payload/fields/money";
 
 export const metadata: Metadata = {
   title: "Impact 2025",
-  description:
-    "The 2025 annual report: ₦5,482,520 spent, overheads published, reported by category.",
+  description: `The 2025 annual report: ${formatNaira(yearTotalKobo(2025))} spent, reported by category, overheads included.`,
 };
 
-/** The 2025 headline is verified (docs/11); the written report is still being prepared. */
+/** Figures from the foundation's own 2025 report, which is a report of spending. */
 export default function Impact2025Page() {
+  const overheads = OVERHEADS[2025];
+
   return (
-    <ComingSoon
-      title="Impact 2025"
-      description="₦5,482,520 spent — empowerment and equipment, orphan support and education, medical relief, outreach, lectures — with the overheads published rather than buried."
-      pending="The full 2025 report is being written up. The headline figure, the category breakdown and the overheads are verified and published on the impact page in the meantime."
-      whatsappMessage="As-salaamu alaykum. When will the 2025 impact report page be available?"
-      backHref="/impact"
-      backLabel="All reports"
+    <ImpactReport
+      year={2025}
+      standfirst="What the foundation spent in 2025 and what it went on, by category and to the naira."
+      totalTitle="Spent, and accounted for"
+      totalNote="The categories below add up to this figure exactly."
+      categoriesTitle="Seven categories, nobody named"
+      categories={CATEGORIES_2025}
+      runningCosts={
+        overheads
+          ? `${formatNaira(overheads.operationalKobo)} went on transport, fuel and event logistics, and ${formatNaira(overheads.gadgetsKobo)} on microphones and phones. Both are included in the total above.`
+          : undefined
+      }
     />
   );
 }

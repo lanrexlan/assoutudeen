@@ -8,7 +8,7 @@ import { PageHeader, Prose, ProseHeading } from "@/components/ui/prose";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { getSiteContext } from "@/lib/site-context";
 import { PROGRAMMES } from "@/lib/programmes";
-import { LECTURES, type LectureCategory } from "@/lib/lectures";
+import { LECTURES, tidyCaption, type LectureCategory } from "@/lib/lectures";
 import { CONTACT } from "@/lib/sites";
 
 /** Which shelf of the library belongs to which class. */
@@ -76,8 +76,8 @@ export default async function ProgrammePage({
               <p>
                 This class alternates with the other Saturday class, so each one falls
                 every second week. Message us if you want to know which one is on this
-                Saturday — the calendar feed that will answer that automatically is
-                still being built.
+                Saturday. The calendar on the schedule page covers the other classes
+                and leaves this pair out.
               </p>
             ) : null}
 
@@ -155,11 +155,11 @@ export default async function ProgrammePage({
                     </span>
                   ) : null}
                   <span className="font-display text-base leading-snug text-charcoal">
-                    {lecture.title}
+                    {tidyCaption(lecture.title)}
                   </span>
                   {lecture.lecturer ? (
                     <span className="mt-auto text-sm text-charcoal-muted">
-                      {lecture.lecturer}
+                      {tidyCaption(lecture.lecturer)}
                     </span>
                   ) : null}
                 </a>

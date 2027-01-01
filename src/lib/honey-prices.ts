@@ -2,9 +2,9 @@
  * The Assoutudeen Honey Enterprise price list, in kobo.
  *
  * Supplied by the Enterprise. Every figure here is theirs — do not interpolate
- * a volume that is not on the list, and do not "tidy" a price: the 2.5 litre
- * and 5 litre rates are deliberately not on the same per-litre curve as the
- * rest, and inventing a smooth one would quote people the wrong number.
+ * a volume that is not on the list, and do not "tidy" a price: 1 litre and 2.5
+ * litres cost more per litre than the rest, and inventing a smooth curve would
+ * quote people the wrong number.
  *
  * Kobo as integers, per CLAUDE.md. Naira floats round a naira away somewhere
  * and nobody notices until a customer does.
@@ -61,7 +61,7 @@ export const TIER_LABELS: Record<PriceTier, { title: string; blurb: string }> = 
   wholesale: {
     title: "For shops and resale",
     blurb:
-      "From ten litres the rate settles at ₦8,000 a litre and stays there, however much you take.",
+      "The same ₦8,000 a litre as the five-litre size, however much you take.",
   },
   distributor: {
     title: "For distributors",
@@ -75,4 +75,4 @@ export const TRANSPORT_NOTE =
   "All prices exclude transport. The fare depends on how far you are from Ede, and it is paid together with the order unless we agree otherwise.";
 
 /** The volume at which the per-litre rate stops falling. */
-export const BEST_RATE_FROM_LITRES = 10;
+export const BEST_RATE_FROM_LITRES = 5;

@@ -51,6 +51,136 @@ export type ImpactCategory = {
   detail: string;
 };
 
+const naira = (amount: number): number => amount * 100;
+
+/** One person or family helped. Described by need: never a name or a hospital. */
+export type ImpactCase = {
+  label: string;
+  need: string;
+  amountKobo: number;
+  /** The appeal's target, where it had one. */
+  targetKobo?: number;
+};
+
+/**
+ * 2023, case by case, from the year of public appeals.
+ *
+ * In kobo like everything else here. These figures used to sit in the page as
+ * whole naira and were passed to a formatter that expects kobo, so the page
+ * showed every amount a hundred times too small. Tests now hold them to the
+ * annual total.
+ */
+export const CASES_2023: ImpactCase[] = [
+  {
+    label: "A patient with a brain injury",
+    need: "Cerebral angiography",
+    amountKobo: naira(1_690_000),
+    targetKobo: naira(2_000_000),
+  },
+  {
+    label: "A divorcee with 8 children",
+    need: "Empowerment towards financial stability",
+    amountKobo: naira(340_000),
+    targetKobo: naira(500_000),
+  },
+  {
+    label: "A revert sister",
+    need: "Treatment for malaria, ruqyah, shelter and clothing",
+    amountKobo: naira(90_000),
+  },
+  {
+    label: "A kidney patient",
+    need: "Kidney transplant",
+    amountKobo: naira(3_035_000),
+    targetKobo: naira(22_000_000),
+  },
+];
+
+/** Smaller assistances paid from what was left when the 2023 appeals closed. */
+export const SURPLUS_2023: { label: string; amountKobo: number }[] = [
+  { label: "A vulnerable sister", amountKobo: naira(20_000) },
+  { label: "A revert sister", amountKobo: naira(40_000) },
+  { label: "A child's leg surgery", amountKobo: naira(20_000) },
+  { label: "A caesarean delivery", amountKobo: naira(15_000) },
+  { label: "A brother's debts", amountKobo: naira(23_500) },
+  { label: "A struggling brother", amountKobo: naira(50_000) },
+];
+
+/** 2024 by category, from the foundation's own report (docs/11). */
+export const CATEGORIES_2024: ImpactCategory[] = [
+  {
+    key: "outreach",
+    title: "Public dawah outreach",
+    amountKobo: naira(1_488_050),
+    detail: "Monthly empowerment programmes, August to December.",
+  },
+  {
+    key: "orphans",
+    title: "Orphan support and education",
+    amountKobo: naira(1_116_950),
+    detail:
+      "₦80,000 a month for feeding, books and welfare, and ₦156,950 in school fees. Four children in secondary school.",
+  },
+  {
+    key: "medical",
+    title: "Emergency medical assistance",
+    amountKobo: naira(786_100),
+    detail: "Hospital bills, a caesarean delivery and urgent health crises.",
+  },
+  {
+    key: "crisis",
+    title: "Emergency crisis support",
+    amountKobo: naira(447_400),
+    detail: "Debt relief, and support for vulnerable members and a revert sister.",
+  },
+];
+
+/** 2025 by category, from the foundation's own report (docs/11). */
+export const CATEGORIES_2025: ImpactCategory[] = [
+  {
+    key: "empowerment",
+    title: "Empowerment and equipment",
+    amountKobo: naira(1_795_100),
+    detail: "A grinding machine, a sewing machine, start-up equipment and training.",
+  },
+  {
+    key: "orphans",
+    title: "Orphan support and education",
+    amountKobo: naira(1_630_300),
+    detail: "Feeding, school and madrasah fees, and welfare.",
+  },
+  {
+    key: "medical",
+    title: "Medical assistance and relief",
+    amountKobo: naira(954_000),
+    detail: "Emergency hospital bills and accident relief.",
+  },
+  {
+    key: "operations",
+    title: "Operations and logistics",
+    amountKobo: naira(410_820),
+    detail: "Transport, fuel and event logistics.",
+  },
+  {
+    key: "outreach",
+    title: "Public outreach",
+    amountKobo: naira(322_300),
+    detail: "Ramadan iftar, tents and community outreach.",
+  },
+  {
+    key: "equipment",
+    title: "Gadgets and infrastructure",
+    amountKobo: naira(275_000),
+    detail: "Microphones and phones.",
+  },
+  {
+    key: "lectures",
+    title: "Lectures and training",
+    amountKobo: naira(95_000),
+    detail: "Guest lecturers for the fiqh classes and the empowerment programmes.",
+  },
+];
+
 /**
  * 2026 by category, compiled from the twelve monthly expenditure reports.
  *

@@ -54,6 +54,13 @@ describe("intake rounds", () => {
     expect(stateOf(ROUND, lagos("2026-11-01T09:00:00")).daysLeft).toBeNull();
   });
 
+  it("retires a finished round once its decision date has passed", () => {
+    expect(stateOf(ROUND, lagos("2026-10-31T23:59:00")).status).toBe("closed");
+    const after = stateOf(ROUND, lagos("2026-11-01T00:00:01"));
+    expect(after.status).toBe("none");
+    expect(after.round).toBeNull();
+  });
+
   it("handles a single-day round", () => {
     const oneDay: IntakeRound = { ...ROUND, opensOn: "2026-09-05", closesOn: "2026-09-05" };
     expect(stateOf(oneDay, lagos("2026-09-05T12:00:00")).status).toBe("open");

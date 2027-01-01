@@ -89,9 +89,8 @@ export default async function EmpowermentPage() {
 
         <Prose className="mx-auto mt-10">
           <p>
-            A member at ₦5,000 a month is worth ₦60,000 a year — and costs
-            nothing to re-acquire. That is why every design decision on this
-            site pushes toward membership, not a one-off gift.
+            ₦5,000 a month comes to ₦60,000 over a year. Steady gifts like that
+            let the fund plan ahead, and answer a case in the week it arrives.
           </p>
         </Prose>
       </Section>
@@ -130,7 +129,7 @@ export default async function EmpowermentPage() {
           tone="dark"
           kicker={`${YEARS_COVERED} years, verified`}
           title="Every naira, accounted for"
-          standfirst={`Between ${YEAR_RANGE}. Each year's category totals sum exactly to the published figure — and the total below is the sum of the years, never typed by hand.`}
+          standfirst={`Between ${YEAR_RANGE}. From 2023 each year's breakdown adds up exactly to its published figure, and the total below is the sum of the years.`}
         />
 
         <p className="reveal mt-12 text-center">
@@ -138,7 +137,7 @@ export default async function EmpowermentPage() {
             {formatKobo(VERIFIED_TOTAL_KOBO)}
           </span>
           <span className="mt-4 block text-sm uppercase tracking-[0.2em] text-chalk/70">
-            accounted for, and reported by category
+            accounted for, year by year
           </span>
         </p>
 

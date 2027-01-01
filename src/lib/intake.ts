@@ -151,7 +151,15 @@ export function stateOf(
   const closes = endOfDayLagos(round.closesOn);
 
   if (now < opens) return { status: "upcoming", round, daysLeft: null };
-  if (now > closes) return { status: "closed", round, daysLeft: null };
+  if (now > closes) {
+    /* Once the promised decision date has gone by as well, the round is over.
+       Leaving it up told visitors in January that decisions "go out by 31
+       October". From here the honest answer is that no round is running. */
+    if (now > endOfDayLagos(round.decisionsBy)) {
+      return { status: "none", round: null, daysLeft: null };
+    }
+    return { status: "closed", round, daysLeft: null };
+  }
 
   const daysLeft = Math.max(
     0,

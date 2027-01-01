@@ -23,8 +23,8 @@ Three consequences for the website, all significant:
 member at ₦5,000/month is worth ₦60,000 a year and costs nothing to re-acquire. Every design
 decision on the main site should push toward membership, not a one-off gift.
 
-**2. Beneficiary privacy is now the default.** Compare the reports: 2023 named Mr. Ayoola
-Raheem, Yusuf Fatai Abolore and their diagnoses. 2024 and 2025 name nobody — they report
+**2. Beneficiary privacy is now the default.** Compare the reports: 2023 named two
+patients and their diagnoses (since removed from the site). 2024 and 2025 name nobody — they report
 "4 blessed children", "a revert sister", "a kidnapped brother", by category. That is a
 deliberate and correct shift. **Do not build named-beneficiary pages.** Report by category,
 with permission-based exceptions only.

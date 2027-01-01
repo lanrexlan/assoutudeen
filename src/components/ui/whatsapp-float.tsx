@@ -46,6 +46,10 @@ export function WhatsAppFloat({
            On a phone it stays a circle. A 270px pill fixed over a 390px screen
            covered the price table it was meant to support — a floating control
            must not sit on top of the content. The words come back at `sm`. */
+        /* On a page made of order buttons (data-order-page) the circle sat on
+           top of them on a phone, and a tap meant for a size opened the general
+           message instead. Those pages have WhatsApp on every row already. */
+        "max-sm:[body:has([data-order-page])_&]:hidden",
         text ? "size-14 sm:h-14 sm:w-auto sm:gap-3 sm:px-6" : "size-14",
         className,
       )}

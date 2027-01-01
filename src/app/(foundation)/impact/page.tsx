@@ -16,9 +16,8 @@ export const metadata: Metadata = {
 };
 
 /**
- * Index of annual reports (CLAUDE.md: /impact/[year]). 2023 and
- * 2026 have full pages; 2024 and 2025 carry verified, published totals while their
- * written reports are prepared.
+ * Index of annual reports (CLAUDE.md: /impact/[year]). Every year from 2023
+ * has a report page; the earlier years are totals on record.
  */
 export default async function ImpactIndexPage() {
   const { href } = await getSiteContext("foundation");
@@ -29,7 +28,7 @@ export default async function ImpactIndexPage() {
         image="ourWork"
         eyebrow="Transparency"
         title="Impact reports"
-        standfirst="What each year came to, and what it did — reported by category, reconciled to the naira."
+        standfirst="What each year came to and, from 2023, what it did. Reconciled to the naira."
       />
 
       {/* The headline figure gets the deep ground. This is a transparency
@@ -68,7 +67,7 @@ export default async function ImpactIndexPage() {
                   </p>
                   <CardDescription className="mt-2">
                     {year.hasReportPage
-                      ? "reported by category, anonymously"
+                      ? "broken down in full, nobody named"
                       : "figure on record"}
                   </CardDescription>
                 </div>
@@ -90,8 +89,8 @@ export default async function ImpactIndexPage() {
         <Prose className="mx-auto">
           <ProseHeading>Why we publish this</ProseHeading>
           <p>
-            Most Nigerian NGOs do not reconcile their published totals. Ours
-            add up to the naira, overheads included. Bank statements are
+            People who give should be able to check where it went. Our totals
+            add up to the naira, overheads included, and bank statements are
             available on request.
           </p>
         </Prose>

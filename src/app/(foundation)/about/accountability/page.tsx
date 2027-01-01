@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { BadgeCheck, ScrollText, Users } from "lucide-react";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { Medallion } from "@/components/ui/ornament";
@@ -194,7 +195,14 @@ export default function AccountabilityPage() {
               const overheads = OVERHEADS[year.year];
               return (
                 <li key={year.year}>
-                  <strong>{year.year}</strong> — {formatKobo(year.totalKobo)}
+                  <strong>
+                    {year.hasReportPage ? (
+                      <Link href={`/impact/${year.year}`}>{year.year}</Link>
+                    ) : (
+                      year.year
+                    )}
+                  </strong>{" "}
+                  — {formatKobo(year.totalKobo)}
                   {overheads ? (
                     <>
                       , of which {formatKobo(overheads.operationalKobo)} was

@@ -120,7 +120,7 @@ export function PledgeForm() {
         <Field
           label="How would you like to give?"
           error={state.errors?.method}
-          hint="Card sets up a Paystack subscription. Transfer means we send you the details and you send it each month."
+          hint="Transfer means we send you the account details and you send it each month. Card payment is not live yet: choose it and we will contact you to set something up."
         >
           <select name="method" defaultValue="transfer" className={inputClass}>
             <option value="transfer">Monthly bank transfer</option>

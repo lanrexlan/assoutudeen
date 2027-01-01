@@ -10,6 +10,7 @@ import {
   LECTURES,
   LECTURE_CATEGORIES,
   type LectureCategory,
+  tidyCaption,
 } from "@/lib/lectures";
 
 export const metadata: Metadata = {
@@ -103,10 +104,10 @@ export default async function LibraryPage({
                     LECTURE_CATEGORIES.find((c) => c.key === lecture.category)?.label}
                 </span>
                 <span className="font-display text-base leading-snug text-charcoal">
-                  {lecture.title}
+                  {tidyCaption(lecture.title)}
                 </span>
                 {lecture.lecturer ? (
-                  <span className="text-sm text-charcoal-muted">{lecture.lecturer}</span>
+                  <span className="text-sm text-charcoal-muted">{tidyCaption(lecture.lecturer)}</span>
                 ) : null}
                 <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm font-semibold text-primary-ink">
                   Watch on Facebook

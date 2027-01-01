@@ -27,6 +27,7 @@ import {
 } from "@/lib/impact";
 import { VERSES } from "@/lib/verses";
 import { BOOK } from "@/lib/book";
+import { siteConfig } from "@/lib/sites";
 import { formatKobo } from "@/payload/fields/money";
 
 /**
@@ -49,13 +50,13 @@ export default async function FoundationHomePage() {
       icon: HandHeart,
       title: "The empowerment fund",
       body: "A standing monthly circle that meets medical and financial need. Impact reported by category, never by name.",
-      href: "/our-work",
+      href: "/empowerment",
     },
     {
       icon: GraduationCap,
       title: "Dawah education",
       body: "Classes Friday to Sunday in Ede — Tafsir, Hadith, Prophetic Medicine, Fiqh and more. Free and open.",
-      href: "/our-work",
+      href: `https://${siteConfig.dawah.hostname}`,
     },
     {
       icon: BookOpenText,
@@ -93,7 +94,7 @@ export default async function FoundationHomePage() {
                 value: `${BOOK.remedies}`,
                 label: "Remedies traced to their evidence",
               },
-              { value: "7", label: "Classes every week, Friday to Sunday" },
+              { value: "7", label: "Regular classes, Friday to Sunday" },
               {
                 value: REGISTRATION.incorporatedOnDisplay.slice(-4),
                 label: "Registered with the CAC",
@@ -132,7 +133,7 @@ export default async function FoundationHomePage() {
               <CardTitle className="mt-1">{item.title}</CardTitle>
               <CardDescription>{item.body}</CardDescription>
               <Link
-                href={href(item.href)}
+                href={item.href.startsWith("https://") ? item.href : href(item.href)}
                 className="mt-auto inline-flex min-h-11 items-center text-sm font-semibold text-oxblood underline-offset-4 hover:underline"
               >
                 Read more
@@ -151,7 +152,7 @@ export default async function FoundationHomePage() {
               tone="dark"
               kicker="Accountability"
               title="Every naira, on the record"
-              standfirst={`${YEARS_COVERED} years of giving, published by year and by category. What we report is what we file.`}
+              standfirst={`${YEARS_COVERED} years of giving, published year by year, and broken down in full from 2023. What we report is what we file.`}
             />
             <p className="mt-6 max-w-xl leading-relaxed text-chalk/80">
               Our constitution binds every naira to the objects the foundation was
@@ -209,7 +210,7 @@ export default async function FoundationHomePage() {
             {
               icon: HandHeart,
               title: "Join the fund",
-              body: "A monthly pledge, by card or by transfer. Give what is steady rather than what is dramatic.",
+              body: "A monthly pledge, by bank transfer. Give what is steady rather than what is dramatic.",
               cta: "Join the fund",
               href: "/empowerment/join",
               primary: true,
@@ -226,7 +227,7 @@ export default async function FoundationHomePage() {
               title: "See where it went",
               body: "Annual reports by category — how many children back in school, how many treatments met, what was left over.",
               cta: "Read the reports",
-              href: "/about/accountability",
+              href: "/impact",
             },
           ].map(({ icon: Icon, ...item }) => (
             <Card key={item.title} className="reveal">

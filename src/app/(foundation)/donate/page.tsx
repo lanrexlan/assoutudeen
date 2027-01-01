@@ -61,7 +61,7 @@ export default function DonatePage() {
               align="start"
               kicker="Choose an amount"
               title="What would you like to give?"
-              standfirst="Card payment runs through Paystack. We never see or store your card details."
+              standfirst="Any amount helps. These are only suggestions, and for now gifts come by bank transfer."
             />
 
             <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">

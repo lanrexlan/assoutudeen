@@ -5,18 +5,16 @@ import { Button } from "@/components/ui/button";
 import { Medallion } from "@/components/ui/ornament";
 import { PageHeader, Prose, ProseHeading } from "@/components/ui/prose";
 import { Section } from "@/components/ui/section";
+import { PriceHighlights } from "@/components/site/price-list";
+import { honeyOrderHref } from "@/lib/honey-order";
+import { TRANSPORT_NOTE } from "@/lib/honey-prices";
 import { getSiteContext } from "@/lib/site-context";
-import { CONTACT } from "@/lib/sites";
 
 export const metadata: Metadata = {
   title: "Basket",
   description:
-    "Orders for Assoutudeen honey are taken on WhatsApp until card checkout is live. Here is exactly what to send.",
+    "Orders for Assoutudeen honey are taken on WhatsApp until card checkout is live. Pick a size and the message is written for you.",
 };
-
-const orderHref = `https://wa.me/${CONTACT.phoneE164}?text=${encodeURIComponent(
-  "Hello. I would like to order honey.\nLitres: \nTown: \nDelivery or collection: ",
-)}`;
 
 /**
  * The basket, before there is a basket.
@@ -39,17 +37,34 @@ export default async function CartPage() {
       />
 
       <Section band="top" tone="chalk" size="lg">
-        <div className="mx-auto max-w-2xl">
-          <div className="seal bg-chalk-dark p-px shadow-sm">
+        <div data-order-page className="mx-auto max-w-2xl">
+          <h2 className="text-center font-display text-2xl text-charcoal">
+            Pick a size
+          </h2>
+          <p className="mx-auto mt-2 max-w-lg text-center text-charcoal-muted">
+            Tap Order and WhatsApp opens with the size and price written in. Add
+            your town and send it.
+          </p>
+          <PriceHighlights className="mt-6" />
+          <p className="mx-auto mt-4 max-w-lg text-center text-sm text-charcoal-muted">
+            {TRANSPORT_NOTE}
+          </p>
+          <div className="mt-6 text-center">
+            <Button asChild variant="secondary">
+              <Link href={href("/shop")}>See all twelve sizes</Link>
+            </Button>
+          </div>
+
+          <div className="seal mt-12 bg-chalk-dark p-px shadow-sm">
             <div className="seal bg-white p-8 text-center">
               <Medallion className="mx-auto">
                 <ShoppingBag aria-hidden="true" className="size-6" />
               </Medallion>
               <p className="mt-5 font-display text-2xl text-charcoal">
-                Send us three lines
+                Something else? Tell us three things
               </p>
               <ul className="mx-auto mt-5 max-w-sm space-y-2 text-start text-charcoal-muted">
-                <li>How many litres you want.</li>
+                <li>How many litres you want, in whichever sizes.</li>
                 <li>Your town.</li>
                 <li>Whether you are collecting in Ede or want it delivered.</li>
               </ul>
@@ -59,7 +74,7 @@ export default async function CartPage() {
                 anything is paid.
               </p>
               <Button asChild variant="donate" size="lg" className="mt-7">
-                <a href={orderHref} target="_blank" rel="noopener noreferrer">
+                <a href={honeyOrderHref()} target="_blank" rel="noopener noreferrer">
                   <MessageCircle aria-hidden="true" />
                   Order on WhatsApp
                 </a>
@@ -83,9 +98,6 @@ export default async function CartPage() {
           </Prose>
 
           <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <Button asChild variant="secondary">
-              <Link href={href("/shop")}>See what we sell</Link>
-            </Button>
             <Button asChild variant="secondary">
               <Link href={href("/contact")}>Ask about wholesale</Link>
             </Button>

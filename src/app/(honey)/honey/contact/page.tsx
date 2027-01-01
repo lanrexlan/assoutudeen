@@ -70,7 +70,7 @@ export default async function HoneyContactPage() {
               align="start"
               kicker="Write to us"
               title="Send a message"
-              standfirst="Choose 'Distributor or wholesale' for volume pricing and for the ambassador programme."
+              standfirst="Choose 'Honey wholesale or distribution' for volume pricing and for the ambassador programme."
             />
             <div className="mt-8">
               <ContactForm />

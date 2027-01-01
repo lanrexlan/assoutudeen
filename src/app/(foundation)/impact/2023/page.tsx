@@ -1,64 +1,34 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { yearTotalKobo } from "@/components/site/impact-report";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { PageHeader, Prose, ProseHeading } from "@/components/ui/prose";
 import { Section } from "@/components/ui/section";
+import { CASES_2023, SURPLUS_2023 } from "@/lib/impact";
 import { getSiteContext } from "@/lib/site-context";
-import { formatKobo } from "@/payload/fields/money";
+import { formatNaira } from "@/payload/fields/money";
+
+const TOTAL_KOBO = yearTotalKobo(2023);
+const sum = (items: { amountKobo: number }[]): number =>
+  items.reduce((total, item) => total + item.amountKobo, 0);
+const CASES_KOBO = sum(CASES_2023);
+const SURPLUS_KOBO = sum(SURPLUS_2023);
 
 export const metadata: Metadata = {
   title: "Impact 2023",
-  description:
-    "The 2023 annual report: ₦5,323,500 raised, itemised to the naira and reported by category.",
+  description: `The 2023 annual report: ${formatNaira(TOTAL_KOBO)} raised, itemised to the naira with nobody named.`,
 };
 
 /**
- * The 2023 report — historical record of the earlier public-appeals model
- * (docs/11 labels it as such). Figures verified in docs/01 and the seed.
- * Names appear because APMF itself published them in its 2023 report; consent
- * is re-confirmed before anything like this is republished elsewhere.
+ * The 2023 report, kept as the record of the earlier public-appeals model.
+ *
+ * Nobody is named. The original report named two patients alongside their
+ * diagnoses; the foundation had those names removed, and they must not come
+ * back here without separate written consent (CLAUDE.md, NDPA 2023).
  */
 export default async function Impact2023Page() {
   const { href } = await getSiteContext("foundation");
-
-  const beneficiaries = [
-    {
-      name: "Mr. Ayoola Raheem",
-      need: "Cerebral angiography following a brain injury",
-      place: "UCH Ibadan",
-      raised: 1_690_000,
-      target: 2_000_000,
-    },
-    {
-      name: "A divorcee with 8 children",
-      need: "Empowerment towards financial stability",
-      raised: 340_000,
-      target: 500_000,
-    },
-    {
-      name: "A revert sister",
-      need: "Treatment for malaria, ruqyah, shelter and clothing",
-      raised: 90_000,
-      target: 0,
-    },
-    {
-      name: "Yusuf Fatai Abolore",
-      need: "Kidney transplant",
-      place: "St. Nicholas Hospital, Lagos",
-      raised: 3_035_000,
-      target: 22_000_000,
-    },
-  ];
-
-  const surplus = [
-    { description: "A vulnerable sister", amount: 20_000 },
-    { description: "A revert sister", amount: 40_000 },
-    { description: "A child's leg surgery", amount: 20_000 },
-    { description: "A caesarean delivery", amount: 15_000 },
-    { description: "A brother's debts", amount: 23_500 },
-    { description: "A struggling brother", amount: 50_000 },
-  ];
 
   return (
     <>
@@ -66,43 +36,36 @@ export default async function Impact2023Page() {
         image="ourWork"
         eyebrow="Impact report"
         title="2023"
-        standfirst={`${formatKobo(5_323_500)} raised — the public-appeals year, published as historical record and reported by category.`}
+        standfirst={`${formatNaira(TOTAL_KOBO)} raised in the year of public appeals, and what each part of it was for.`}
       />
 
       <Section>
         <Prose>
           <ProseHeading>A note on the model</ProseHeading>
           <p>
-            2023 ran on the earlier model: public appeals for named
-            beneficiaries, followed by a full public accounting. The foundation
-            has since moved to the{" "}
-            <Link href={href("/empowerment")}>Monthly Empowerment Fund</Link>,
-            which reports by category rather than by name. This page is kept
-            because it is part of the record — including the appeal that closed
-            short of its target, which is exactly why it can be trusted.
+            2023 ran on the earlier model: a public appeal for each case,
+            followed by a full public accounting. The foundation has since moved
+            to the <Link href={href("/empowerment")}>Monthly Empowerment Fund</Link>.
+            The people helped that year are described here by their need, not by
+            name. The page is kept because it is part of the record, including
+            the appeal that closed well short of its target.
           </p>
         </Prose>
 
-        <h2 className="mt-12 font-display text-2xl">Beneficiaries</h2>
+        <h2 className="mt-12 font-display text-2xl">The four appeals</h2>
         <ul className="mt-4 grid list-none gap-4 md:grid-cols-2">
-          {beneficiaries.map((b) => (
-            <li key={b.name}>
+          {CASES_2023.map((item) => (
+            <li key={item.label}>
               <Card className="h-full">
-                <CardTitle>{b.name}</CardTitle>
-                <CardDescription className="mt-2">{b.need}</CardDescription>
-                {b.place ? (
-                  <p className="text-sm text-charcoal-muted">{b.place}</p>
-                ) : null}
+                <CardTitle>{item.label}</CardTitle>
+                <CardDescription className="mt-2">{item.need}</CardDescription>
                 <p className="mt-3 text-sm">
-                  <strong>{formatKobo(b.raised)}</strong>
-                  {b.target > 0 ? (
-                    <span className="text-charcoal-muted">
-                      {" "}
-                      of {formatKobo(b.target)} target
-                    </span>
-                  ) : (
-                    <span className="text-charcoal-muted"> raised</span>
-                  )}
+                  <strong>{formatNaira(item.amountKobo)}</strong>
+                  <span className="text-charcoal-muted">
+                    {item.targetKobo
+                      ? ` raised of a ${formatNaira(item.targetKobo)} target`
+                      : " raised"}
+                  </span>
                 </p>
               </Card>
             </li>
@@ -113,18 +76,18 @@ export default async function Impact2023Page() {
           Assistances from surplus funds
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-charcoal-muted">
-          The gap between the named beneficiaries and the published total —{" "}
-          {formatKobo(168_500)} — went to six smaller assistances:
+          The remaining {formatNaira(SURPLUS_KOBO)} went to six smaller
+          assistances:
         </p>
         <ul className="mt-4 grid list-none gap-2 sm:grid-cols-2">
-          {surplus.map((s) => (
+          {SURPLUS_2023.map((item) => (
             <li
-              key={s.description}
+              key={item.label}
               className="flex items-center justify-between gap-4 rounded-md bg-chalk px-4 py-3 text-sm"
             >
-              <span className="text-charcoal">{s.description}</span>
+              <span className="text-charcoal">{item.label}</span>
               <span className="font-semibold text-charcoal">
-                {formatKobo(s.amount)}
+                {formatNaira(item.amountKobo)}
               </span>
             </li>
           ))}
@@ -133,12 +96,10 @@ export default async function Impact2023Page() {
         <Prose className="mt-12">
           <ProseHeading>It reconciles</ProseHeading>
           <p>
-            The four beneficiaries total{" "}
-            {formatKobo(5_155_000)}; with the{" "}
-            {formatKobo(168_500)} of surplus assistances that is exactly{" "}
-            {formatKobo(5_323_500)} — the published figure, to the naira.
-            Overheads are published rather than buried, and the bank statements
-            are available on request.
+            The four appeals total {formatNaira(CASES_KOBO)}. With the{" "}
+            {formatNaira(SURPLUS_KOBO)} of surplus assistances that is exactly{" "}
+            {formatNaira(TOTAL_KOBO)}, the published figure, to the naira. Bank
+            statements are available on request.
           </p>
         </Prose>
 

@@ -80,7 +80,7 @@ export default async function HoneyHomePage() {
             {
               icon: Truck,
               title: "Wholesale",
-              body: "Volume pricing from a five-litre minimum, for resellers, shops and masjids.",
+              body: "₦8,000 a litre from five litres up, for resellers, shops and masjids.",
               href: "/shop",
             },
           ].map(({ icon: Icon, ...item }) => (
@@ -107,7 +107,7 @@ export default async function HoneyHomePage() {
         <SectionHeading
           kicker="What it costs"
           title="Published prices, by the litre"
-          standfirst="No haggling and no quote to wait for. From ten litres up the rate settles at ₦8,000 a litre, however large the order."
+          standfirst="No haggling and no quote to wait for. From five litres up the rate is ₦8,000 a litre, however large the order. Tap Order and the WhatsApp message is written for you."
         />
 
         <PriceHighlights className="mx-auto mt-10 max-w-3xl" />
