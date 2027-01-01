@@ -46,7 +46,7 @@ const richText = (paragraphs: string[]) => ({
 });
 
 async function seedAppeal(payload: Payload) {
-  const slug = "yusuf-fatai-abolore-kidney-transplant";
+  const slug = "kidney-transplant-2023";
   const existing = await payload.find({
     collection: "appeals",
     where: { slug: { equals: slug } },
@@ -56,16 +56,14 @@ async function seedAppeal(payload: Payload) {
   const data = {
     title: "Kidney transplant appeal, December 2023",
     slug,
-    // Named in APMF's own published 2023 report. Keep `isAnonymous` true for
-    // anything without that recorded consent.
-    isAnonymous: false,
-    beneficiaryName: "Yusuf Fatai Abolore",
+    // Nobody is named without separate, recorded consent (CLAUDE.md, NDPA 2023).
+    isAnonymous: true,
+    anonymousLabel: "A kidney patient",
     category: "medical" as const,
     needDescription: richText([
-      "Kidney transplant at St. Nicholas Hospital, Lagos.",
+      "Kidney transplant.",
       "The appeal closed short of its target. ₦3,035,000 was raised against a need of ₦22,000,000 — published here exactly as it stands, because the shortfall is part of the record.",
     ]),
-    hospital: "St. Nicholas Hospital, Lagos",
     targetAmountKobo: naira(22_000_000),
     raisedAmountKobo: naira(3_035_000),
     status: "partially-met" as const,
@@ -95,10 +93,9 @@ async function seedAnnualReport(payload: Payload) {
 
   const beneficiaries = [
     {
-      name: "Mr. Ayoola Raheem",
+      name: "A patient with a brain injury",
       date: new Date("2023-02-01T00:00:00.000Z").toISOString(),
-      need: "Cerebral angiography following a brain injury",
-      hospital: "UCH Ibadan",
+      need: "Cerebral angiography",
       raisedKobo: naira(1_690_000),
       targetKobo: naira(2_000_000),
     },
@@ -117,18 +114,17 @@ async function seedAnnualReport(payload: Payload) {
       targetKobo: 0,
     },
     {
-      name: "Yusuf Fatai Abolore",
+      name: "A kidney patient",
       date: new Date("2023-12-01T00:00:00.000Z").toISOString(),
       need: "Kidney transplant",
-      hospital: "St. Nicholas Hospital, Lagos",
-      raisedKobo: naira(3_035_000),
+        raisedKobo: naira(3_035_000),
       targetKobo: naira(22_000_000),
     },
   ];
 
   // The six smaller assistances from surplus funds, itemised in docs/01.
-  // They total ₦168,500, which is exactly the gap between the named
-  // beneficiaries and the published ₦5,323,500 — the report reconciles.
+  // They total ₦168,500, which is exactly the gap between the four
+  // appeals and the published ₦5,323,500 — the report reconciles.
   const total = naira(5_323_500);
   const surplusAssistances = [
     { description: "A vulnerable sister", amountKobo: naira(20_000) },

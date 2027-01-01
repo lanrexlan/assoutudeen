@@ -105,11 +105,11 @@ including publishing shortfalls.
 
 | Beneficiary | Date | Need | Raised | Target |
 |---|---|---|---|---|
-| Mr. Ayoola Raheem | Feb 2023 | Cerebral angiography, brain injury — UCH Ibadan | ₦1,690,000 | ₦2,000,000 |
+| A patient with a brain injury | Feb 2023 | Cerebral angiography | ₦1,690,000 | ₦2,000,000 |
 | A divorcee with 8 children | Aug 2023 | Financial stability empowerment | ₦340,000 | ₦500,000 |
 | A revert sister | Sep 2023 | Malaria, jinn possession, shelter, clothing — Muslim Hospital Ede + ruqyah | ₦90,000 + clothing, jilbab, niqab | — |
 | Baba Jubril Kuye (marhum) | Dec 2023 | Borehole project | Family-funded, APMF-supervised | — |
-| Yusuf Fatai Abolore | Dec 2023 | Kidney transplant — St. Nicholas, Lagos | ₦3,035,000 | ₦22,000,000 |
+| A kidney patient | Dec 2023 | Kidney transplant | ₦3,035,000 | ₦22,000,000 |
 
 Plus, from surplus funds: ₦20,000 vulnerable sister · ₦40,000 revert sister · ₦20,000 child's
 leg surgery · ₦15,000 caesarean delivery · ₦23,500 brother's debts · ₦50,000 struggling

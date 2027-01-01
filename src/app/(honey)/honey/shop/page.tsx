@@ -10,6 +10,7 @@ import { PageHeader, Prose, ProseHeading } from "@/components/ui/prose";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { PriceList } from "@/components/site/price-list";
 import { getSiteContext } from "@/lib/site-context";
+import { honeyOrderHref } from "@/lib/honey-order";
 import { CONTACT } from "@/lib/sites";
 
 export const metadata: Metadata = {
@@ -17,11 +18,6 @@ export const metadata: Metadata = {
   description:
     "Honey prices by the litre from the Assoutudeen Honey Enterprise, from ₦10,000 for one litre to drum quantities at ₦8,000 a litre. Retail and wholesale, delivered across Nigeria.",
 };
-
-const orderHref = `https://wa.me/${CONTACT.phoneE164}?text=${encodeURIComponent(
-  "Hello. I would like to order honey.\nLitres: \nTown: \nDelivery or collection: ",
-)}`;
-
 
 export default async function HoneyShopPage() {
   const { href } = await getSiteContext("honey");
@@ -32,17 +28,17 @@ export default async function HoneyShopPage() {
         image="honeyHome"
         eyebrow="Shop"
         title="Buy by the litre"
-        standfirst="Retail and wholesale, delivered across Nigeria. Prices are published below — tell us the litres and your town and we will add the transport fare, in writing, before you pay anything."
+        standfirst="Retail and wholesale, delivered across Nigeria. Tap Order beside the size you want and WhatsApp opens with the message written. Add your town, and we send you the total with transport before you pay anything."
       />
 
       <Section band="top" tone="chalk" size="lg" ornament>
         <div className="grid gap-10 lg:grid-cols-[1fr_0.8fr] lg:items-start">
-          <div>
+          <div className="min-w-0">
             <SectionHeading
               align="start"
               kicker="Price list"
               title="One honey, priced by the litre"
-              standfirst="There is no product range to choose between — there is honey, and there is how much of it you need. From ten litres up, the rate is the same however large the order."
+              standfirst="There is no product range to choose between — there is honey, and there is how much of it you need. From five litres up, the rate is the same however large the order."
             />
 
             <PriceList className="mt-8" />
@@ -78,7 +74,11 @@ export default async function HoneyShopPage() {
 
             <ProseHeading>How to order today</ProseHeading>
             <ul>
-              <li>Message us on WhatsApp with the litres you want and your town.</li>
+              <li>
+                Tap Order beside your size. WhatsApp opens with the size and price
+                written in.
+              </li>
+              <li>Add how many you want and your town, then send it.</li>
               <li>
                 We confirm the total — honey plus transport — before anything is paid.
               </li>
@@ -99,7 +99,7 @@ export default async function HoneyShopPage() {
               {
                 icon: MessageCircle,
                 title: "Order on WhatsApp",
-                body: "The fastest route, and how nearly every order reaches us. Send the litres and your town.",
+                body: "The fastest route, and how nearly every order reaches us. Want two sizes, or one that is not listed? Use the button below and tell us.",
               },
               {
                 icon: Wallet,
@@ -135,7 +135,7 @@ export default async function HoneyShopPage() {
 
             <div className="flex flex-wrap gap-3 pt-2">
               <Button asChild variant="donate" size="lg">
-                <a href={orderHref} target="_blank" rel="noopener noreferrer">
+                <a href={honeyOrderHref()} target="_blank" rel="noopener noreferrer">
                   Order on WhatsApp
                 </a>
               </Button>

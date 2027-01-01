@@ -65,6 +65,12 @@ describe("honey prices", () => {
     expect(bulk.length).toBeGreaterThan(1);
     expect(rates.size).toBe(1);
     expect(formatNaira([...rates][0])).toBe("₦8,000");
+
+    /* And no smaller size gets it. The site said "from ten litres" while the
+       five-litre price was already at the same rate. */
+    for (const price of HONEY_PRICES.filter((p) => p.litres < BEST_RATE_FROM_LITRES)) {
+      expect(perLitreKobo(price)).toBeGreaterThan([...rates][0]);
+    }
   });
 
   it("sorts every price into exactly one tier", () => {

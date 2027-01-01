@@ -20,7 +20,7 @@ import {
   LECTURES,
   LECTURE_CATEGORIES,
   lecturesIn,
-  withoutHashtags,
+  tidyCaption,
   type LectureCategory,
 } from "@/lib/lectures";
 import { CONTACT, siteConfig } from "@/lib/sites";
@@ -138,11 +138,11 @@ export default function MediaPage() {
                       ) : null}
                     </div>
                     <p className="font-display text-base leading-snug text-charcoal">
-                      {withoutHashtags(lecture.title)}
+                      {tidyCaption(lecture.title)}
                     </p>
                     {lecture.lecturer ? (
                       <p className="text-sm text-charcoal-muted">
-                        {withoutHashtags(lecture.lecturer)}
+                        {tidyCaption(lecture.lecturer)}
                       </p>
                     ) : null}
                     <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm font-semibold text-primary-ink">
@@ -223,7 +223,7 @@ export default function MediaPage() {
             >
               the logo pack
             </a>
-            , with the usage rules in the brand guide.
+            . Ask us for the usage rules.
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-3">

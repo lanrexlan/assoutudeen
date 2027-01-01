@@ -35,6 +35,38 @@ export type LectureCategory =
 export const withoutHashtags = (value: string): string =>
   value.replace(/(\s+#[^\s#]+)+\s*$/u, "").trim();
 
+/** Slips in the Facebook captions, corrected for readers. English text only. */
+const CAPTION_FIXES: [RegExp, string][] = [
+  /* What the export left behind: emoji labels, and a stray "Guest" that used
+     to introduce the speaker now shown on the line below. */
+  [/\p{Extended_Pictographic}[\p{Emoji_Modifier}\u200d\ufe0f\u2640\u2642]*/gu, " "],
+  [/\s+Guest\s*$/u, ""],
+  [/^\s*:\s*/u, ""],
+  [/_Yoruba_/g, "Yoruba"],
+  [/\bCaliphacy\b/g, "Caliphate"],
+  [/\bOccuring\b/g, "Occurring"],
+  [/\bTirimidhi\b/g, "Tirmidhi"],
+  [/\bFADHIOATULI\b/g, "FADHILATULI"],
+  [/\bAND IT MIDNIGHT\b/g, "AND ITS MIDNIGHT"],
+  [/\ban Already Bought Products\b/g, "Already Bought Products"],
+  [/(\d)\s*-{2,}\s*(\d)/g, "$1-$2"],
+  [/\(\s+/g, "("],
+  [/([a-z])\(/g, "$1 ("],
+];
+
+/**
+ * A caption as a visitor should read it: hashtags off, export leftovers off,
+ * clear misspellings corrected. Like withoutHashtags, this is display only —
+ * the record below still matches Facebook.
+ */
+export const tidyCaption = (value: string): string =>
+  CAPTION_FIXES.reduce(
+    (text, [pattern, replacement]) => text.replace(pattern, replacement),
+    withoutHashtags(value),
+  )
+    .replace(/ {2,}/g, " ")
+    .trim();
+
 export type Lecture = {
   id: string;
   category: LectureCategory;

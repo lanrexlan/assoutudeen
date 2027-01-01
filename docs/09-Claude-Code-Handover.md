@@ -76,11 +76,11 @@ Real 2023 data to seed with:
 
 | Beneficiary | Date | Need | Raised | Target |
 |---|---|---|---|---|
-| Mr. Ayoola Raheem | Feb 2023 | Cerebral angiography (brain injury), UCH Ibadan | ₦1,690,000 | ₦2,000,000 |
+| A patient with a brain injury | Feb 2023 | Cerebral angiography | ₦1,690,000 | ₦2,000,000 |
 | A divorcee with 8 children | Aug 2023 | Financial stability empowerment | ₦340,000 | ₦500,000 |
 | A revert sister | Sep 2023 | Malaria, jinn possession, shelter, clothing | ₦90,000 + clothing | — |
 | Baba Jubril Kuye (marhum) | Dec 2023 | Borehole project | Family-funded, APMF-supervised | — |
-| Yusuf Fatai Abolore | Dec 2023 | Kidney transplant, St. Nicholas Lagos | ₦3,035,000 | ₦22,000,000 |
+| A kidney patient | Dec 2023 | Kidney transplant | ₦3,035,000 | ₦22,000,000 |
 
 Plus six smaller assistances from surplus funds (₦15,000–₦50,000 each). Total 2023:
 **₦5,323,500 across 11 beneficiaries.**

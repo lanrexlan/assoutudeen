@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
+  CASES_2023,
+  CATEGORIES_2024,
+  CATEGORIES_2025,
   CATEGORIES_2026,
   OVERHEADS,
+  SURPLUS_2023,
   VERIFIED_TOTAL_KOBO,
   YEAR_TOTALS,
   YEAR_RANGE,
@@ -60,6 +64,28 @@ describe("impact figures", () => {
     const year = YEAR_TOTALS.find((y) => y.year === 2026);
     expect(sum).toBe(year?.totalKobo);
     expect(formatKobo(sum)).toBe("₦14,390,330.00");
+  });
+
+  it("breaks 2023, 2024 and 2025 down to exactly their totals", () => {
+    const sum = (items: { amountKobo: number }[]) =>
+      items.reduce((t, item) => t + item.amountKobo, 0);
+
+    expect(formatKobo(sum([...CASES_2023, ...SURPLUS_2023]))).toBe("₦5,323,500.00");
+    expect(formatKobo(sum(CATEGORIES_2024))).toBe("₦3,838,500.00");
+    expect(formatKobo(sum(CATEGORIES_2025))).toBe("₦5,482,520.00");
+
+    const total = (year: number) =>
+      YEAR_TOTALS.find((y) => y.year === year)?.totalKobo;
+    expect(sum([...CASES_2023, ...SURPLUS_2023])).toBe(total(2023));
+    expect(sum(CATEGORIES_2024)).toBe(total(2024));
+    expect(sum(CATEGORIES_2025)).toBe(total(2025));
+  });
+
+  it("quotes the same 2025 overheads in both places", () => {
+    const amount = (key: string) =>
+      CATEGORIES_2025.find((c) => c.key === key)?.amountKobo;
+    expect(OVERHEADS[2025]?.operationalKobo).toBe(amount("operations"));
+    expect(OVERHEADS[2025]?.gadgetsKobo).toBe(amount("equipment"));
   });
 
   it("quotes the same 2026 overheads in both places", () => {

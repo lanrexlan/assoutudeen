@@ -18,6 +18,15 @@ const LEGAL_LINKS = [
 ];
 
 /**
+ * The foundation's two main pages that the header has no room for. Without
+ * these, nothing on the site linked to the fund's own page or to the reports.
+ */
+const FOUNDATION_EXTRAS = [
+  { label: "Empowerment Fund", href: "/empowerment" },
+  { label: "Impact Reports", href: "/impact" },
+];
+
+/**
  * Footers are the deepest surface on all three sites — the one piece of chrome
  * the subsidiaries share with the foundation, which is the point: it reads as
  * one organisation.
@@ -29,6 +38,8 @@ export async function SiteFooter({ site }: { site: SiteKey }) {
   const { href } = await getSiteContext(site);
   const config = siteConfig[site];
   const year = new Date().getFullYear();
+  const explore =
+    site === "foundation" ? [...config.nav, ...FOUNDATION_EXTRAS] : config.nav;
 
   return (
     <footer className="relative mt-auto overflow-hidden bg-ink text-chalk/80">
@@ -89,7 +100,7 @@ export async function SiteFooter({ site }: { site: SiteKey }) {
             <h2 className="font-display text-base text-white">Explore</h2>
             <span aria-hidden="true" className="mt-2 block h-px w-10 bg-apricot" />
             <ul className="mt-3 grid grid-cols-2 gap-x-4 sm:grid-cols-1">
-              {config.nav.map((item) => (
+              {explore.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={href(item.href)}
@@ -175,8 +186,8 @@ export async function SiteFooter({ site }: { site: SiteKey }) {
           <p className="mt-3 text-sm text-chalk/50">
             © {year} {config.name}.{" "}
             {site === "foundation"
-              ? `Registered in Nigeria as ${REGISTRATION.registeredName}, ${REGISTRATION.number}.`
-              : `An arm of ${FOUNDATION_NAME}, registered in Nigeria as ${REGISTRATION.registeredName}, ${REGISTRATION.number}.`}
+              ? `Registered in Nigeria, ${REGISTRATION.number}.`
+              : `An arm of ${FOUNDATION_NAME}, registered in Nigeria, ${REGISTRATION.number}.`}
           </p>
         </div>
       </Container>

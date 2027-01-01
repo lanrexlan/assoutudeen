@@ -11,7 +11,7 @@ import { PledgeForm } from "@/components/site/pledge-form";
 export const metadata: Metadata = {
   title: "Join the Empowerment Fund",
   description:
-    "Pledge a monthly contribution to the Assoutudeen Monthly Empowerment Fund, by card or by standing transfer.",
+    "Pledge a monthly contribution to the Assoutudeen Monthly Empowerment Fund, by standing bank transfer.",
 };
 
 export default function JoinFundPage() {
@@ -44,7 +44,7 @@ export default function JoinFundPage() {
               {
                 icon: Users,
                 title: "You are joining a circle",
-                body: "Contributors, not donors at arm's length. The empowerment lecture on the last Monday of the month is open to you.",
+                body: "Contributors, not donors at arm's length. The empowerment programme, on the last Saturday of the quarter, is open to you.",
               },
               {
                 icon: Coins,
