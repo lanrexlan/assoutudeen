@@ -11,12 +11,14 @@ import { Section, SectionHeading } from "@/components/ui/section";
 import { PriceList } from "@/components/site/price-list";
 import { getSiteContext } from "@/lib/site-context";
 import { honeyOrderHref } from "@/lib/honey-order";
+import { PRICE_LIST_TITLE, honeyPrice } from "@/lib/honey-prices";
 import { CONTACT } from "@/lib/sites";
+import { formatNaira } from "@/payload/fields/money";
 
+/* Built from the list, so a search result cannot go on quoting an old price. */
 export const metadata: Metadata = {
   title: "Shop",
-  description:
-    "Honey prices by the litre from the Assoutudeen Honey Enterprise, from ₦10,000 for one litre to drum quantities at ₦8,000 a litre. Retail and wholesale, delivered across Nigeria.",
+  description: `Honey prices from the Assoutudeen Honey Enterprise: 100ml ${formatNaira(honeyPrice(100).kobo)}, 1 litre ${formatNaira(honeyPrice(1000).kobo)}, 5-litre kegs from ${formatNaira(honeyPrice(5000, "small").kobo)}. Retail and wholesale, delivered across Nigeria.`,
 };
 
 export default async function HoneyShopPage() {
@@ -27,7 +29,7 @@ export default async function HoneyShopPage() {
       <PageHeader
         image="honeyHome"
         eyebrow="Shop"
-        title="Buy by the litre"
+        title="Pick your size"
         standfirst="Retail and wholesale, delivered across Nigeria. Tap Order beside the size you want and WhatsApp opens with the message written. Add your town, and we send you the total with transport before you pay anything."
       />
 
@@ -37,8 +39,8 @@ export default async function HoneyShopPage() {
             <SectionHeading
               align="start"
               kicker="Price list"
-              title="One honey, priced by the litre"
-              standfirst="There is no product range to choose between — there is honey, and there is how much of it you need. From five litres up, the rate is the same however large the order."
+              title={PRICE_LIST_TITLE}
+              standfirst="There is no product range to choose between — there is honey, and there is how much of it you need. From five litres up, choose big or small kegs."
             />
 
             <PriceList className="mt-8" />

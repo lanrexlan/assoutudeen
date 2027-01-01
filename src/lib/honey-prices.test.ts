@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
-  BEST_RATE_FROM_LITRES,
   HONEY_PRICES,
-  formatLitres,
-  perLitreKobo,
-  pricesForTier,
+  describePrice,
+  formatVolume,
+  honeyPrice,
+  sizesForTier,
+  type Keg,
 } from "@/lib/honey-prices";
-import { formatNaira } from "@/payload/fields/money";
 
 /**
  * These are the prices customers are quoted. A transcription slip here bills a
@@ -14,31 +14,40 @@ import { formatNaira } from "@/payload/fields/money";
  * Enterprise supplied rather than trusted to have been typed correctly.
  */
 
-/** The price list exactly as it was given to us, in whole naira. */
-const SUPPLIED: [litres: number, naira: number][] = [
-  [1, 10_000],
-  [2.5, 23_000],
-  [5, 40_000],
-  [10, 80_000],
-  [20, 160_000],
-  [25, 200_000],
-  [50, 400_000],
-  [100, 800_000],
-  [200, 1_600_000],
-  [300, 2_400_000],
-  [500, 4_000_000],
-  [1000, 8_000_000],
+/** The list of 1 October 2026 exactly as it was given to us, in whole naira. */
+const SINGLE: [ml: number, naira: number][] = [
+  [100, 2_000],
+  [200, 4_000],
+  [1000, 11_000],
+  [2500, 24_000],
+];
+
+const KEGS: [litres: number, big: number, small: number][] = [
+  [5, 40_000, 38_000],
+  [10, 80_000, 76_000],
+  [20, 160_000, 152_000],
+  [25, 200_000, 190_000],
+  [50, 400_000, 380_000],
+  [100, 800_000, 760_000],
+  [200, 1_600_000, 1_520_000],
+  [300, 2_360_000, 2_280_000],
+  [500, 3_960_000, 3_800_000],
+  [1000, 8_000_000, 7_600_000],
 ];
 
 describe("honey prices", () => {
   it("matches the supplied list, to the naira", () => {
-    expect(HONEY_PRICES).toHaveLength(SUPPLIED.length);
+    const supplied: [number, Keg | undefined, number][] = [
+      ...SINGLE.map(([ml, n]): [number, undefined, number] => [ml, undefined, n]),
+      ...KEGS.flatMap(([l, big, small]): [number, Keg, number][] => [
+        [l * 1000, "big", big],
+        [l * 1000, "small", small],
+      ]),
+    ];
 
-    for (const [litres, naira] of SUPPLIED) {
-      const price = HONEY_PRICES.find((p) => p.litres === litres);
-      expect(price, `no price for ${litres} litres`).toBeDefined();
-      expect(price!.kobo).toBe(naira * 100);
-    }
+    expect(HONEY_PRICES.map((p) => [p.ml, p.keg, p.kobo])).toEqual(
+      supplied.map(([ml, keg, n]) => [ml, keg, n * 100]),
+    );
   });
 
   it("holds every price as an integer number of kobo", () => {
@@ -47,44 +56,37 @@ describe("honey prices", () => {
     }
   });
 
-  it("never charges more per litre for buying more", () => {
-    // The curve may flatten, but it must never turn upwards: a customer who
-    // orders more must never pay a higher rate than one who orders less.
-    const sorted = [...HONEY_PRICES].sort((a, b) => a.litres - b.litres);
-    for (let i = 1; i < sorted.length; i += 1) {
-      expect(perLitreKobo(sorted[i])).toBeLessThanOrEqual(
-        perLitreKobo(sorted[i - 1]),
+  it("always charges less for the small keg than the big one", () => {
+    for (const [litres] of KEGS) {
+      expect(honeyPrice(litres * 1000, "small").kobo).toBeLessThan(
+        honeyPrice(litres * 1000, "big").kobo,
       );
     }
   });
 
-  it("settles at a flat rate from the bulk threshold up", () => {
-    const bulk = HONEY_PRICES.filter((p) => p.litres >= BEST_RATE_FROM_LITRES);
-    const rates = new Set(bulk.map(perLitreKobo));
-
-    expect(bulk.length).toBeGreaterThan(1);
-    expect(rates.size).toBe(1);
-    expect(formatNaira([...rates][0])).toBe("₦8,000");
-
-    /* And no smaller size gets it. The site said "from ten litres" while the
-       five-litre price was already at the same rate. */
-    for (const price of HONEY_PRICES.filter((p) => p.litres < BEST_RATE_FROM_LITRES)) {
-      expect(perLitreKobo(price)).toBeGreaterThan([...rates][0]);
+  it("puts every price in exactly one tier, each keg pair kept together", () => {
+    const sizes = (["retail", "wholesale", "distributor"] as const).flatMap(
+      sizesForTier,
+    );
+    expect(sizes.flat()).toEqual(HONEY_PRICES);
+    expect(sizes).toHaveLength(SINGLE.length + KEGS.length);
+    for (const size of sizes) {
+      expect(size.map((p) => p.keg)).toEqual(
+        size[0].ml < 5000 ? [undefined] : ["big", "small"],
+      );
     }
   });
 
-  it("sorts every price into exactly one tier", () => {
-    const tiered = [
-      ...pricesForTier("retail"),
-      ...pricesForTier("wholesale"),
-      ...pricesForTier("distributor"),
-    ];
-    expect(tiered).toHaveLength(HONEY_PRICES.length);
+  it("refuses to quote a size that is not on the list", () => {
+    expect(() => honeyPrice(3000)).toThrow();
+    expect(() => honeyPrice(5000)).toThrow();
   });
 
-  it("does not write a fractional volume as a singular litre", () => {
-    expect(formatLitres(1)).toBe("1 litre");
-    expect(formatLitres(2.5)).toBe("2.5 litres");
-    expect(formatLitres(1000)).toBe("1000 litres");
+  it("writes sizes the way people say them", () => {
+    expect(formatVolume(100)).toBe("100ml");
+    expect(formatVolume(1000)).toBe("1 litre");
+    expect(formatVolume(2500)).toBe("2.5 litres");
+    expect(formatVolume(1_000_000)).toBe("1,000 litres");
+    expect(describePrice(honeyPrice(5000, "small"))).toBe("5 litres, small keg");
   });
 });

@@ -37,7 +37,7 @@ export default async function HoneyHomePage() {
           <div className="mx-auto max-w-3xl">
             <Kicker align="center" tone="dark">Assoutudeen Honey Enterprise</Kicker>
             <h1 className="mt-5 font-display text-4xl leading-[1.1] text-white sm:text-5xl">
-              Pure honey, sold by the litre
+              Pure honey, from 100ml to 1,000 litres
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-chalk/85">
               Retail and wholesale, delivered across Nigeria. The trading arm of the
@@ -80,7 +80,7 @@ export default async function HoneyHomePage() {
             {
               icon: Truck,
               title: "Wholesale",
-              body: "₦8,000 a litre from five litres up, for resellers, shops and masjids.",
+              body: "From 10 to 1,000 litres in big or small kegs, for resellers, shops and masjids.",
               href: "/shop",
             },
           ].map(({ icon: Icon, ...item }) => (
@@ -106,16 +106,11 @@ export default async function HoneyHomePage() {
       <Section band="top" tone="white" size="lg">
         <SectionHeading
           kicker="What it costs"
-          title="Published prices, by the litre"
-          standfirst="No haggling and no quote to wait for. From five litres up the rate is ₦8,000 a litre, however large the order. Tap Order and the WhatsApp message is written for you."
+          title="Published prices, size by size"
+          standfirst="No haggling and no quote to wait for. From five litres up, choose a big or a small keg. Tap Order and the WhatsApp message is written for you."
         />
 
         <PriceHighlights className="mx-auto mt-10 max-w-3xl" />
-
-        <p className="mx-auto mt-6 max-w-2xl text-center text-sm text-charcoal-muted">
-          Prices exclude transport, which depends on how far you are from Ede and is
-          quoted with your order.
-        </p>
 
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Button asChild variant="donate" size="lg">
