@@ -61,7 +61,7 @@ export default async function CartPage() {
                 <ShoppingBag aria-hidden="true" className="size-6" />
               </Medallion>
               <p className="mt-5 font-display text-2xl text-charcoal">
-                Something else in mind?
+                Something else? Tell us three things
               </p>
               <ul className="mx-auto mt-5 max-w-sm space-y-2 text-start text-charcoal-muted">
                 <li>How many litres you want, in whichever sizes.</li>
