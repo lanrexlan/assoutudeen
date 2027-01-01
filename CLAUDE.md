@@ -21,11 +21,11 @@ Full brief: `docs/09-Claude-Code-Handover.md`. Read it before non-trivial work.
 
 ## Facts
 
-- Founder / author / chief instructor: **Imam Engr. Abd'Waasi Tirmidhi A. (Abu Mubaashir)**
+- Founder / author / chief instructor: **Imam Engr. Abd'Waasi Tirmidhi Adeniyi (Abu Mubaashir)**
 - Second teacher: Shaykh Yaaqub Muhibullah Abd'hammed Olore (monthly Fiqh seminar)
 - Address: Assoutudeen Street, Zone 5, Fiwasaye Community, Ede, Osun State, Nigeria
 - Phone / WhatsApp: 08161882470 · Email: `info@assoutudeen.com`
-- Book: *Endless Blessings From The Creator*, 175 pages, ~45 prophetic remedies
+- Book: *Treasure of the Prophetic Medicine*, 175 pages, ~45 prophetic remedies
 - Legacy site to 301-redirect: `thepropheticmedicine.com.ng`
 - Timezone: **Africa/Lagos**, UTC+1, no DST. Currency: **NGN (₦)**. Locale: `en-NG`.
 
@@ -114,8 +114,9 @@ rather than burying them.
    reports at `/impact/[year]`, with WhatsApp share keeping APMF's emoji format.
    Verified total across eight years: **₦36,025,769.29** (2019 ₦560,918.28 ·
    2020 ₦1,640,755.03 · 2021 ₦2,176,400.98 · 2022 ₦2,612,845 · 2023 ₦5,323,500 ·
-   2024 ₦3,838,500 · 2025 ₦5,482,520 · 2026 ₦14,390,330). 2025 and 2026 are
-   expenditure, so say "accounted for", not "raised". The total is derived by summing
+   2024 ₦3,838,500 · 2025 ₦5,482,520 · 2026 ₦14,390,330). 2023 and 2024 are what
+   was raised; 2025 and 2026 are expenditure, so say "accounted for" of the total,
+   not "raised". The total is derived by summing
    `YEAR_TOTALS` in `src/lib/impact.ts` — never type it by hand — and a test
    asserts the reconciliation.
 2. **Dawah recurrence engine** — seven programmes stored as RRULE-style rules, occurrences

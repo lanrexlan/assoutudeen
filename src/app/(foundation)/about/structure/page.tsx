@@ -59,7 +59,7 @@ export default function StructurePage() {
             are kept separately from the charity&apos;s, so a donation and a honey
             order never sit in the same ledger. Where trading income supports the
             foundation&apos;s charitable work it is recorded as income in the annual
-            accounts, alongside donations, and audited with them.
+            accounts, alongside donations.
           </p>
           <p>
             We would rather state that plainly than leave it vague. Ambiguity about

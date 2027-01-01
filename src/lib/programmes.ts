@@ -42,7 +42,7 @@ export const PROGRAMMES: Programme[] = [
     cadence: "Every Friday",
     rule: "FREQ=WEEKLY;BYDAY=FR",
     day: "Friday",
-    teacher: "Imam Engr. Abd'Wasiu Tirmidhi Adeniyi",
+    teacher: "Imam Engr. Abd'Waasi Tirmidhi Adeniyi",
     time: TEACHING_WINDOW,
     description:
       "Working through the Qur'an surah by surah, verse by verse. The longest-running class in the Institute.",
@@ -53,7 +53,7 @@ export const PROGRAMMES: Programme[] = [
     cadence: "Every other Saturday",
     rule: "FREQ=WEEKLY;INTERVAL=2;BYDAY=SA",
     day: "Saturday",
-    teacher: "Imam Engr. Abd'Wasiu Tirmidhi Adeniyi",
+    teacher: "Imam Engr. Abd'Waasi Tirmidhi Adeniyi",
     time: TEACHING_WINDOW,
     description:
       "The narrations, their chains and their meaning — alternating Saturdays with the prophetic medicine class.",
@@ -64,7 +64,7 @@ export const PROGRAMMES: Programme[] = [
     cadence: "Every other Saturday",
     rule: "FREQ=WEEKLY;INTERVAL=2;BYDAY=SA",
     day: "Saturday",
-    teacher: "Imam Engr. Abd'Wasiu Tirmidhi Adeniyi",
+    teacher: "Imam Engr. Abd'Waasi Tirmidhi Adeniyi",
     time: TEACHING_WINDOW,
     description:
       "The remedies of the Qur'an and the Sunnah, with their evidence — the class the book grew out of.",
@@ -75,7 +75,7 @@ export const PROGRAMMES: Programme[] = [
     cadence: "Sundays",
     rule: "FREQ=WEEKLY;BYDAY=SU",
     day: "Sunday",
-    teacher: "Imam Engr. Abd'Wasiu Tirmidhi Adeniyi",
+    teacher: "Imam Engr. Abd'Waasi Tirmidhi Adeniyi",
     time: TEACHING_WINDOW,
     description: "Islamic jurisprudence for everyday life — worship, dealings and conduct.",
   },
@@ -85,7 +85,7 @@ export const PROGRAMMES: Programme[] = [
     cadence: "Sundays",
     rule: "FREQ=WEEKLY;BYDAY=SU",
     day: "Sunday",
-    teacher: "Imam Engr. Abd'Wasiu Tirmidhi Adeniyi",
+    teacher: "Imam Engr. Abd'Waasi Tirmidhi Adeniyi",
     time: TEACHING_WINDOW,
     description:
       "The lives of those who learned the deen first-hand, and what their example asks of us.",
@@ -96,7 +96,7 @@ export const PROGRAMMES: Programme[] = [
     cadence: "Sundays",
     rule: "FREQ=WEEKLY;BYDAY=SU",
     day: "Sunday",
-    teacher: "Imam Engr. Abd'Wasiu Tirmidhi Adeniyi",
+    teacher: "Imam Engr. Abd'Waasi Tirmidhi Adeniyi",
     time: TEACHING_WINDOW,
     description:
       "Where revelation and the natural sciences meet — taught by an engineer, carefully.",

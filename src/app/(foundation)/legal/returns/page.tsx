@@ -39,13 +39,12 @@ export default function ReturnsPage() {
       <ProseHeading>Books</ProseHeading>
       <p>
         A physical book can be returned unread and undamaged within 7 days of
-        delivery. Digital editions cannot be returned once the download link has been
-        used, which is why a sample is offered first.
+        delivery.
       </p>
 
       <ProseHeading>How refunds are paid</ProseHeading>
       <p>
-        Refunds go back to the account the payment came from, through Paystack, within
+        Refunds are paid by bank transfer to the account the payment came from, within
         7 working days of us agreeing the refund. Where the fault is ours we pay the
         return delivery; where you have simply changed your mind about a book, you do.
       </p>

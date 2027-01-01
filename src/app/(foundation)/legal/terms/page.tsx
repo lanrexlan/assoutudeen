@@ -65,7 +65,9 @@ export default function TermsPage() {
           full.
         </li>
         <li>
-          Payment is taken through Paystack. We do not store card details at any point.
+          Payment is by bank transfer, to the account we give you when we confirm your
+          order. We do not take card payments on this site, and we will never ask for
+          your card details.
         </li>
         <li>
           Where an item is out of stock after you have paid, we will offer you the next

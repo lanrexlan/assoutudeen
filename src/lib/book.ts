@@ -3,7 +3,7 @@
  */
 export const BOOK = {
   title: "Treasure of the Prophetic Medicine",
-  author: "Imam Engr. Abd'Wasiu Tirmidhi Adeniyi (Abu Mubaashir)",
+  author: "Imam Engr. Abd'Waasi Tirmidhi Adeniyi (Abu Mubaashir)",
   pages: 175,
   remedies: 45,
   firstProduced: "August 2023",
