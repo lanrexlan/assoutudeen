@@ -9,7 +9,6 @@ import { PageHeader, Prose, ProseHeading } from "@/components/ui/prose";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { BankDetails } from "@/components/site/bank-details";
 import { CONTACT } from "@/lib/sites";
-import { REGISTRATION } from "@/lib/organisation";
 import { VERSES } from "@/lib/verses";
 
 export const metadata: Metadata = {
@@ -107,8 +106,7 @@ export default function DonatePage() {
               </div>
               <CardDescription>
                 To the purpose you chose. Where we can, we pay the hospital or the
-                supplier directly. The accounts are audited each year and filed with the
-                Corporate Affairs Commission under {REGISTRATION.number}.
+                supplier directly.
               </CardDescription>
               <Link
                 href="/about/accountability"

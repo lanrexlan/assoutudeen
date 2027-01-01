@@ -12,7 +12,7 @@ import { FOUNDATION_NAME } from "@/lib/sites";
 export const metadata: Metadata = {
   title: "Teachers",
   description:
-    "Who teaches at the Assoutudeen Dawah Institute: Imam Engr. Abd'Wasiu Tirmidhi Adeniyi and Shaykh (Dr) Yaaqub Muhibullah Abd'hammed Olore.",
+    "Who teaches at the Assoutudeen Dawah Institute: Imam Engr. Abd'Waasi Tirmidhi Adeniyi and Shaykh (Dr) Yaaqub Muhibullah Abd'hammed Olore.",
 };
 
 export default async function TeachersPage() {

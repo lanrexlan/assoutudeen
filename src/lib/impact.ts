@@ -3,7 +3,7 @@
  *
  * These are the published figures from APMF's own annual reports. Read them as
  * "accounted for", not as "raised": the 2025 and 2026 reports are totals of
- * recorded expenditure, while 2023 is what the public appeals brought in. Copy
+ * recorded expenditure, while 2023 and 2024 are what was raised. Copy
  * that spans several years has to be true of all of them. The headline
  * total is derived by adding them up rather than written down separately —
  * a hand-typed total is a figure that can silently disagree with its own

@@ -215,12 +215,6 @@ export default function AccountabilityPage() {
               );
             })}
           </ul>
-          <p>
-            Independent auditors are appointed by the general meeting each year, and
-            the audited statements are annexed to the annual returns filed with the
-            Corporate Affairs Commission — a filing anyone may verify against the
-            public register.
-          </p>
 
           <ProseHeading>How donations are spent</ProseHeading>
           <p>

@@ -152,13 +152,11 @@ export default async function FoundationHomePage() {
               tone="dark"
               kicker="Accountability"
               title="Every naira, on the record"
-              standfirst={`${YEARS_COVERED} years of giving, published year by year, and broken down in full from 2023. What we report is what we file.`}
+              standfirst={`${YEARS_COVERED} years of giving, published year by year, and broken down in full from 2023.`}
             />
             <p className="mt-6 max-w-xl leading-relaxed text-chalk/80">
               Our constitution binds every naira to the objects the foundation was
-              registered for. The accounts are audited by independent auditors each
-              year and filed with the Corporate Affairs Commission, and zakat is held
-              as its own fund with its own rules.
+              registered for, and zakat is held as its own fund with its own rules.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild variant="donate" size="lg">

@@ -33,7 +33,7 @@ link. Sessions 1–8 build and ship the foundation site; 9–12 add the subsidia
 ## The project in one paragraph
 
 Assoutudeen Prophetic Medicine Foundation (APMF) is a Nigerian Islamic charity in Ede, Osun
-State, led by Imam Engr. Abd'Waasi Tirmidhi A. (Abu Mubaashir). It runs public fundraising
+State, led by Imam Engr. Abd'Waasi Tirmidhi Adeniyi (Abu Mubaashir). It runs public fundraising
 appeals for sick and vulnerable Muslims and publishes full annual accounts of what was
 raised; it teaches seven recurring Islamic classes through the Assoutudeen Dawah Institute;
 it sells honey wholesale through Assoutudeen Honey Enterprise; and it publishes a

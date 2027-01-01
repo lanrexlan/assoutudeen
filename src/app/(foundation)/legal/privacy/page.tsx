@@ -44,8 +44,9 @@ export default function PrivacyPage() {
           you give one, and a record of when you consented.
         </li>
         <li>
-          <strong>When you donate</strong> — your name, email and the amount. Card details
-          go directly to Paystack and never reach our servers; we never see or store them.
+          <strong>When you donate</strong> — your name, email and the amount. Donations are made
+          by bank transfer. We do not take card payments on this site, so we never see or
+          store card details.
         </li>
         <li>
           <strong>When you ask for assistance</strong> — the details of your situation,
@@ -93,8 +94,8 @@ export default function PrivacyPage() {
       <ProseHeading>Who we share it with</ProseHeading>
       <p>
         Only the services that make the site work: our hosting provider (Vercel), our
-        database provider (Neon), our media host (Cloudinary), our payment processor
-        (Paystack) and our email provider (Resend). Each is engaged under its standard
+        database provider (Neon), our media host (Cloudinary) and our email
+        provider (Resend). Each is engaged under its standard
         data processing terms. We do not sell personal data, and we do not share it
         with anyone else unless the law requires it.
       </p>

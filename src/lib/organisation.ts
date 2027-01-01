@@ -100,8 +100,8 @@ export const CONSTITUTION_RULES = [
     article: "Special clause",
   },
   {
-    title: "Accounts audited every year",
-    body: "Independent, licensed auditors are appointed by the general meeting to audit the financial records annually. The audited statements are annexed to the annual returns filed with the Corporate Affairs Commission.",
+    title: "A yearly audit is required",
+    body: "The general meeting is to appoint independent, licensed auditors to audit the financial records annually, and the audited statements are to be annexed to the annual returns filed with the Corporate Affairs Commission.",
     article: "Article 11",
   },
   {

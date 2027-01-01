@@ -144,7 +144,7 @@ export default async function DawahHomePage() {
             {
               icon: Users,
               title: "Teachers",
-              body: "Imam Engr. Abd'Wasiu Tirmidhi Adeniyi, and Shaykh (Dr) Yaaqub Muhibullah Abd'hammed Olore for the monthly seminar.",
+              body: "Imam Engr. Abd'Waasi Tirmidhi Adeniyi, and Shaykh (Dr) Yaaqub Muhibullah Abd'hammed Olore for the monthly seminar.",
               href: "/teachers",
               cta: "Meet the teachers",
             },

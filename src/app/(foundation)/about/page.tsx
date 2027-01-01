@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 const RULES = [
   {
     title: "We publish what we raise",
-    body: "Every year, by category and to the naira. The accounts are audited and filed with the Corporate Affairs Commission, and the totals we publish are the totals we filed.",
+    body: "Every year, by category and to the naira.",
   },
   {
     title: "We name nobody without consent",
